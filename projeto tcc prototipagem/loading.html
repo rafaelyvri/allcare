@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllCare | Carregando...</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Estilos Específicos para a Tela de Carregamento */
+        body {
+            background-color: var(--primary-blue); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        /* Garantindo que o tema escuro não afete a tela de splash */
+        body.dark-mode { 
+             background-color: var(--primary-blue);
+        }
+
+        .loader {
+            text-align: center;
+            color: white;
+        }
+
+        .logo-icon {
+            font-size: 8rem;
+            color: white;
+            animation: pulse-color 1.5s infinite alternate; 
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .loader-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            animation: fade-in 1s ease-out;
+        }
+
+        @keyframes pulse-color {
+            from {
+                transform: scale(0.95);
+                opacity: 0.9;
+            }
+            to {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .progress-bar {
+            width: 100px; 
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 2.5px;
+            margin: 20px auto 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background-color: white;
+            animation: fill-bar 3s linear forwards; 
+        }
+
+        @keyframes fill-bar {
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader">
+        <i class="fas fa-hand-holding-medical logo-icon"></i>
+        <div class="loader-text">
+            AllCare: Conectando Cuidado e Profissionais
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+    <script>
+        const loadTime = 3000; 
+
+        setTimeout(() => {
+            // Redireciona para a tela de login após o tempo de carregamento
+            window.location.href = 'login.html'; 
+        }, loadTime);
+    </script>
+</body>
+</html>

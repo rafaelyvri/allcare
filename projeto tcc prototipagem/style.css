@@ -1,0 +1,680 @@
+/* ============================================== */
+/* 1. Variáveis de Cores e Tipografia (ESTILO AZUL CLARO / SAÚDE) */
+/* ============================================== */
+:root {
+    --primary-blue: #00A3C9; /* Azul Principal (Ciano/Saúde) - Destaque Principal */
+    --primary-hover: #007F9E;
+    --secondary-blue: #007bff; /* Azul Clássico, mantido para links */
+    --background-color: #F8F8F8; /* Cinza claro suave */
+    --card-background: #ffffff;
+    --text-color: #333333;
+    --border-color: #E0E0E0;
+    --success-color: #28a745; /* Verde, mantido para sucesso/chat */
+    --star-color: #ffc107; /* Cor das estrelas de avaliação */
+}
+
+/* ============================================== */
+/* DARK MODE (Tema Escuro) */
+/* ============================================== */
+body.dark-mode {
+    --primary-blue: #00A3C9; 
+    --primary-hover: #007F9E;
+    --secondary-blue: #007bff; 
+    
+    /* Cores Invertidas para o Dark Mode */
+    --background-color: #121212; /* Fundo muito escuro */
+    --card-background: #1e1e1e; /* Fundo de card escuro */
+    --text-color: #f0f0f0; /* Texto claro */
+    --border-color: #333333; /* Borda mais escura */
+    --success-color: #66bb6a;
+    --star-color: #ffc107; 
+}
+
+/* Estilos Globais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; 
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    /* display: flex; REMOVIDO para corrigir o layout principal e o footer */
+    min-height: 100vh;
+    padding: 0;
+    position: relative;
+    background-image: none;
+    text-align: center; /* Centraliza o elemento .container */
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    z-index: 1;
+    background-color: var(--background-color);
+    padding: 0;
+    margin: 0 auto; /* GARANTE A CENTRALIZAÇÃO DO CONTEÚDO PRINCIPAL */
+    text-align: left; /* Restaura o alinhamento de texto dentro do container */
+}
+
+a {
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* ============================================== */
+/* 2. Estilos da Top Bar (Cabeçalho) */
+/* ============================================== */
+
+/* Top Bar Fixa */
+.top-bar {
+    background-color: var(--card-background);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+body.dark-mode .top-bar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); 
+}
+
+/* Estilo para a Logo (Imagem) */
+.top-bar .logo-image {
+    height: 35px; 
+    width: auto;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.top-bar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+.top-bar .logo i {
+    margin-right: 8px;
+    color: var(--primary-blue);
+}
+
+.top-bar .search-input-top {
+    flex-grow: 1;
+    margin: 0 20px;
+    position: relative;
+    max-width: 400px;
+}
+.top-bar .search-input-top input {
+    width: 100%;
+    padding: 8px 10px 8px 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--background-color);
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+body.dark-mode .top-bar .search-input-top input {
+    background-color: #2b2b2b;
+    border-color: #444;
+}
+
+.top-bar .search-input-top i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+body.dark-mode .top-bar .search-input-top i {
+    color: #bbb;
+}
+
+.top-bar .user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9rem;
+}
+.top-bar .user-info .location {
+    display: flex;
+    align-items: center;
+    color: #666;
+    cursor: pointer;
+}
+body.dark-mode .top-bar .user-info .location {
+    color: #ccc;
+}
+.top-bar .user-info .profile-icon {
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    cursor: pointer;
+}
+
+/* ============================================== */
+/* 3. Faixas e Categorias */
+/* ============================================== */
+
+/* Faixa de Destaque */
+.highlight-bar {
+    background-color: #E0F2F6;
+    color: #006080;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+body.dark-mode .highlight-bar {
+    background-color: #003340; 
+    color: #80d9e8; 
+}
+.highlight-bar:hover {
+    background-color: #C6E3EC;
+}
+body.dark-mode .highlight-bar:hover {
+    background-color: #004455;
+}
+
+/* Categorias (Carrossel) */
+.categories-container {
+    padding: 20px 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 20px;
+    background-color: var(--card-background);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.categories-list {
+    display: inline-flex;
+    gap: 15px;
+    padding: 0 20px;
+}
+.category-item {
+    text-align: center;
+    flex: 0 0 auto;
+    width: 80px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #666;
+    text-decoration: none;
+}
+body.dark-mode .category-item {
+    color: #ccc;
+}
+.category-item:hover {
+    color: var(--primary-blue);
+}
+.category-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #EBF7F9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px auto;
+    font-size: 1.8rem;
+    color: var(--primary-blue);
+}
+body.dark-mode .category-icon {
+    background-color: #2b2b2b;
+}
+.category-item:hover .category-icon {
+    transform: translateY(-3px);
+    background-color: #D1EFF5;
+}
+body.dark-mode .category-item:hover .category-icon {
+    background-color: #3d3d3d;
+}
+
+/* Carrossel de Banners */
+.promotional-banners {
+    padding: 0 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 30px;
+}
+.banner-item {
+    display: inline-block;
+    width: 280px;
+    height: 150px;
+    margin-right: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+}
+.banner-item:hover {
+    transform: translateY(-5px);
+}
+.banner-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.banner-item .banner-text {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================== */
+/* 4. Filtros e Lista de Profissionais */
+/* ============================================== */
+
+/* Barra de Filtros (Sticky) */
+.filter-bar {
+    background-color: var(--card-background);
+    padding: 15px 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 60px;
+    z-index: 99;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.filter-list {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-button {
+    flex-shrink: 0;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.filter-button:hover, .filter-button.active {
+    background-color: #E0F2F6;
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+body.dark-mode .filter-button:hover, body.dark-mode .filter-button.active {
+    background-color: #333333;
+    color: var(--primary-blue);
+}
+
+.filter-button i {
+    margin-right: 5px;
+}
+
+.filter-button.limpar {
+    color: var(--primary-blue);
+    border: none;
+    background-color: transparent;
+    font-weight: 700;
+}
+
+/* Seção de Lojas/Profissionais */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+.section-header h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* Grid Compacto de Profissionais */
+.compact-grid {
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.compact-professional-card {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    padding: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+body.dark-mode .compact-professional-card:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.compact-card-image {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.compact-card-content h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 3px;
+    color: var(--text-color);
+}
+
+.compact-card-content .details {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+body.dark-mode .compact-card-content .details {
+    color: #a0a0a0;
+}
+
+.compact-card-content .info-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #555;
+    margin-bottom: 3px;
+}
+body.dark-mode .compact-card-content .info-row {
+    color: #bbb;
+}
+
+.compact-card-content .rating span {
+    color: #555;
+}
+body.dark-mode .compact-card-content .rating span {
+    color: #bbb;
+}
+
+/* Manter o Card de Anúncio com contraste (ajustado para dark mode) */
+.compact-professional-card[style*="background-color: #f7f7f7;"] {
+    background-color: #f7f7f7 !important; /* light mode */
+}
+body.dark-mode .compact-professional-card[style*="background-color: #f7f7f7;"] {
+    background-color: #2b2b2b !important; /* dark mode */
+}
+
+
+/* ============================================== */
+/* 5. Estilos da Tela de Login (login.html) - CORRIGIDOS */
+/* ============================================== */
+
+/* Ajuste no Body da página de Login */
+body.login-page {
+    background-color: var(--background-color);
+    text-align: left; /* Garante que o body não esteja centralizando o conteúdo como na home */
+}
+
+.login-page-container {
+    display: flex; /* HABILITA o flexbox para layout Lado-a-Lado */
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    padding: 20px;
+    overflow: hidden;
+    z-index: 10;
+    max-width: 1000px; /* Limita a largura do container de conteúdo */
+    margin: 0 auto; /* Centraliza o container na tela */
+}
+
+/* Fundo Decorativo (Rosa/Cinza suave) - Círculos e ilustrações no iFood */
+.background-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 20%, #F0F0F0 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, #E0F2F6 0%, transparent 50%); 
+    opacity: 0.7;
+    z-index: 1;
+}
+body.dark-mode .background-decoration {
+    background: 
+        radial-gradient(circle at 10% 20%, #2b2b2b 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, #1a1a1a 0%, transparent 50%);
+    opacity: 0.8;
+}
+
+.login-logo {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    z-index: 100;
+}
+
+/* Área da Ilustração (Lado Esquerdo, ocupando espaço) */
+.illustration-area {
+    flex: 1; 
+    height: 400px;
+    display: block; 
+    max-width: 50%;
+    position: relative;
+    z-index: 10;
+    /* Adicionando um círculo simples para simular ilustração e ocupar espaço */
+    background: url(https://picsum.photos/seed/login/300/300) center/cover no-repeat;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+@media (max-width: 850px) {
+    .illustration-area {
+        display: none; /* Esconde a ilustração em telas menores */
+    }
+}
+
+/* Card de Acesso (Lado Direito) */
+.access-card {
+    background-color: var(--card-background);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 400px; 
+    flex-shrink: 0; 
+    z-index: 10;
+}
+@media (max-width: 850px) {
+    .access-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+body.dark-mode .access-card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.social-button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+}
+.google-btn {
+    background-color: var(--card-background);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+body.dark-mode .google-btn {
+    border-color: #444;
+}
+
+.input-options button {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.input-options button.active-input {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    background-color: var(--card-background);
+}
+body.dark-mode .input-options button:hover {
+    background-color: #333;
+}
+body.dark-mode .input-options button.active-input {
+    background-color: #1e1e1e;
+}
+
+
+/* ============================================== */
+/* 6. Estilos do Footer (Rodapé Web) */
+/* ============================================== */
+.footer {
+    background-color: #f7f7f7; 
+    padding: 40px 20px 20px;
+    border-top: 1px solid var(--border-color);
+    width: 100%; /* Garante largura total */
+    margin-top: 40px;
+}
+body.dark-mode .footer {
+    background-color: #1e1e1e;
+    border-top-color: #333333;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 0 auto; /* Centraliza o conteúdo do footer */
+    flex-wrap: wrap; 
+    gap: 20px;
+    text-align: left; /* Garante que o texto dentro seja alinhado à esquerda */
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 150px;
+    margin-bottom: 20px;
+}
+
+.footer-section h4 {
+    color: var(--text-color);
+}
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-section ul li {
+    margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+    color: #6c757d; 
+    font-size: 0.9rem;
+}
+body.dark-mode .footer-section ul li a {
+    color: #aaa;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #999;
+}
+body.dark-mode .footer-bottom {
+    border-top-color: #333333;
+    color: #777;
+}
+
+.footer-bottom .legal-links a {
+    color: #999;
+}
+body.dark-mode .footer-bottom .legal-links a {
+    color: #777;
+}
+
+/* ============================================== */
+/* 7. Responsividade */
+/* ============================================== */
+@media (max-width: 768px) {
+    .top-bar .search-input-top {
+        margin: 0 10px;
+        max-width: 300px;
+    }
+    .top-bar .user-info .location span {
+        display: none;
+    }
+    .top-bar .user-info .profile-icon {
+        font-size: 1.3rem;
+    }
+    .compact-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-bar .search-input-top {
+        display: none;
+    }
+    .top-bar {
+        justify-content: flex-start;
+        gap: 15px;
+    }
+    .top-bar .user-info {
+        margin-left: auto;
+    }
+    .filter-bar {
+        top: 52px;
+    }
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
